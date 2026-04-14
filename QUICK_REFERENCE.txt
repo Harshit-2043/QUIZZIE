@@ -1,0 +1,193 @@
+**AI QUIZ SITE - QUICK REFERENCE**
+
+═══════════════════════════════════════════════════════════════
+
+**INSTALLATION (3 Commands)**
+───────────────────────────────────────────────────────────────
+1. npm install
+2. Update server/.env with MongoDB URI
+3. npm run dev
+
+**URLs**
+───────────────────────────────────────────────────────────────
+Backend:  http://localhost:5000
+Frontend: http://localhost:5173
+API:      http://localhost:5000/api
+
+**KEY ENDPOINTS**
+───────────────────────────────────────────────────────────────
+AUTH:
+  POST   /api/auth/register
+  POST   /api/auth/login
+  GET    /api/auth/me
+  POST   /api/auth/refresh-token
+
+QUIZZES:
+  GET    /api/quizzes
+  POST   /api/quizzes/create (teacher)
+  GET    /api/quizzes/my-quizzes (teacher)
+  GET    /api/quizzes/:id
+
+ATTEMPTS:
+  POST   /api/attempts/start/:quizId (student)
+  POST   /api/attempts/submit (student)
+  GET    /api/attempts/history
+
+RESULTS:
+  GET    /api/results/:resultId
+  GET    /api/results/user
+  GET    /api/results/user/analytics
+
+LEADERBOARD:
+  GET    /api/leaderboard
+  GET    /api/leaderboard/:quizId
+  GET    /api/leaderboard/user/rank
+
+**USER ROLES**
+───────────────────────────────────────────────────────────────
+STUDENT:
+  • Take quizzes
+  • View results
+  • See leaderboard
+  • Check analytics
+
+TEACHER:
+  • Create quizzes
+  • Add questions
+  • Publish quizzes
+  • View submissions
+  • AI quiz generation
+
+ADMIN:
+  • All teacher permissions
+  • User management
+  • System settings
+
+**FOLDER STRUCTURE**
+───────────────────────────────────────────────────────────────
+server/
+  models/        → Database schemas (5 files)
+  controllers/   → Route handlers (7 files)
+  routes/        → API endpoints (7 files)
+  services/      → Business logic (3 files)
+  middleware/    → Auth & validation (3 files)
+
+client/
+  src/
+    components/  → React components
+    pages/       → Page components
+    context/     → Auth state
+    services/    → API calls
+    hooks/       → Custom hooks
+    styles/      → CSS files (6 files)
+    utils/       → Helpers & constants
+
+**JWT TOKEN MANAGEMENT**
+───────────────────────────────────────────────────────────────
+Access Token:   15 minutes (short-lived)
+Refresh Token:  7 days (long-lived)
+Storage:        localStorage
+Auto-refresh:   Via Axios interceptor
+
+**DATABASE MODELS**
+───────────────────────────────────────────────────────────────
+User            → Profile & authentication
+Quiz            → Quiz metadata
+Question        → MCQ & True/False questions
+QuizAttempt     → In-progress attempts
+QuizResult      → Completed results & scores
+
+**TESTING WORKFLOW**
+───────────────────────────────────────────────────────────────
+1. Install dependencies → npm install
+2. Start servers → npm run dev
+3. Register account
+4. Login
+5. (Teacher) Create quiz → Add questions → Publish
+6. (Student) Take quiz → Submit answers
+7. View results & leaderboard
+
+**ENVIRONMENT VARIABLES**
+───────────────────────────────────────────────────────────────
+SERVER (.env):
+  MONGODB_URI=mongodb://localhost:27017/ai-quiz
+  JWT_SECRET=<change_in_production>
+  JWT_REFRESH_SECRET=<change_in_production>
+  PORT=5000
+  AI_PROVIDER=claude
+  AI_API_KEY=<optional>
+
+CLIENT (.env):
+  VITE_API_URL=http://localhost:5000/api
+  VITE_APP_NAME=AI Quiz Site
+
+**TROUBLESHOOTING**
+───────────────────────────────────────────────────────────────
+MongoDB not connecting:
+  → Ensure mongod is running OR
+  → Update MONGODB_URI to MongoDB Atlas
+
+Port already in use:
+  → Change PORT in server/.env or
+  → Kill existing process on port
+
+API calls failing (401):
+  → Clear localStorage and login again
+  → Check JWT_SECRET in .env
+
+Frontend not loading:
+  → Check VITE_API_URL in client/.env
+  → Clear browser cache
+  → Run: npm install && npm run dev
+
+**DOCUMENTATION**
+───────────────────────────────────────────────────────────────
+README.md           → Overview
+SETUP.md            → Installation & testing
+API_DOCS.md         → API reference
+PROJECT_SUMMARY.md  → Features & architecture
+
+**QUICK COMMANDS**
+───────────────────────────────────────────────────────────────
+Start everything:   npm run dev
+Start backend only:  cd server && npm run dev
+Start frontend only: cd client && npm run dev
+Install deps:       npm install
+Verify files:       node verify.js
+Windows setup:      setup.bat
+
+**TECHNOLOGY**
+───────────────────────────────────────────────────────────────
+Backend:   Node.js, Express, MongoDB
+Frontend:  React 18, Vite, React Router v6
+Auth:      JWT + Refresh tokens, bcryptjs
+API:       RESTful with 29+ endpoints
+State:     Context API (frontend)
+CSS:       Responsive design
+
+**FEATURES IMPLEMENTED**
+───────────────────────────────────────────────────────────────
+✓ JWT Authentication with refresh
+✓ Role-based access control
+✓ Quiz creation & management
+✓ MCQ & True/False questions
+✓ Timed quizzes with auto-submit
+✓ Answer validation & scoring
+✓ Detailed results & analytics
+✓ Leaderboard & rankings
+✓ AI quiz generation (ready)
+✓ Responsive design
+✓ Error handling
+
+**NEXT STEPS**
+───────────────────────────────────────────────────────────────
+1. npm install (install dependencies)
+2. Set MongoDB URI in server/.env
+3. npm run dev (start both servers)
+4. Open http://localhost:5173
+5. Register → Login → Create/Take Quiz
+6. Follow SETUP.md testing checklist
+
+═══════════════════════════════════════════════════════════════
+
+For more details: See SETUP.md, API_DOCS.md, or PROJECT_SUMMARY.md
